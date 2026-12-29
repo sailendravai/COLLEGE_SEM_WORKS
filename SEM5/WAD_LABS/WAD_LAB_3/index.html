@@ -1,0 +1,708 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LAB 3</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f3f8;
+            margin: 0;
+            padding: 25px;
+            color: #222;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            margin-bottom: 5px;
+            color: #263b65;
+        }
+
+        header p {
+            color: #666;
+        }
+
+        /* Collage layout */
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            min-width: 0;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #eee;
+        }
+
+        /* Input fields */
+
+        input:not([type="checkbox"]) {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        /* Buttons */
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            background: #3159a5;
+            color: white;
+            cursor: pointer;
+            margin: 8px 4px 0 0;
+        }
+
+        button:hover {
+            background: #203f7c;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* Error messages */
+
+        .error {
+            color: red;
+            font-size: 13px;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .success {
+            color: green;
+        }
+
+        /* Q2 */
+
+        #myText {
+            font-size: 19px;
+            margin: 20px 0;
+        }
+
+        /* Q3 and Q4 */
+
+        .terms {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 15px;
+        }
+
+        .terms input {
+            width: auto;
+        }
+
+        .terms label {
+            margin: 0;
+        }
+
+        /* Table */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 9px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            background: #e9eef8;
+        }
+
+        .clear-btn {
+            background: #d83b3b;
+        }
+
+        .clear-btn:hover {
+            background: #a92020;
+        }
+
+        /* Mobile responsive layout */
+
+        @media (max-width: 750px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>WEB APP LAB 3</h1>
+        <p>Q1 – Q4 | ALL in one</p>
+    </header>
+
+
+    <div class="container">
+
+        <!-- Q1: CALCULATOR -->
+
+        <section class="card">
+
+            <h2>Q1. Simple Calculator</h2>
+
+            <label>Number 1:</label>
+            <input type="number" id="num1">
+
+            <label>Number 2:</label>
+            <input type="number" id="num2">
+
+            <br>
+
+            <button onclick="calculate('+')">Add</button>
+            <button onclick="calculate('-')">Subtract</button>
+            <button onclick="calculate('*')">Multiply</button>
+            <button onclick="calculate('/')">Divide</button>
+
+            <p id="calcResult" class="result">
+                Result will appear here.
+            </p>
+
+        </section>
+
+
+        <!-- Q2: DOM MANIPULATION -->
+
+        <section class="card">
+
+            <h2>Q2. DOM Manipulation</h2>
+
+            <p id="myText">Welcome to JavaScript Lab!</p>
+
+            <label>New Text:</label>
+            <input type="text" id="newText"
+                   placeholder="Enter new text">
+
+            <button onclick="changeText()">Change Text</button>
+
+            <button onclick="changeColor()">Change Color</button>
+
+        </section>
+
+
+        <!-- Q3: REGISTRATION FORM -->
+
+        <section class="card">
+
+            <h2>Q3. Registration Form</h2>
+
+            <form id="form3">
+
+                <label>Full Name:</label>
+                <input type="text" id="name3">
+                <span class="error" id="nameError3"></span>
+
+                <label>Email:</label>
+                <input type="text" id="email3">
+                <span class="error" id="emailError3"></span>
+
+                <label>Password:</label>
+                <input type="password" id="password3">
+                <span class="error" id="passwordError3"></span>
+
+                <label>Confirm Password:</label>
+                <input type="password" id="confirm3">
+                <span class="error" id="confirmError3"></span>
+
+                <label>Age:</label>
+                <input type="number" id="age3">
+                <span class="error" id="ageError3"></span>
+
+                <div class="terms">
+                    <input type="checkbox" id="terms3">
+                    <label for="terms3">
+                        I agree to terms & conditions
+                    </label>
+                </div>
+
+                <span class="error" id="termsError3"></span>
+
+                <button type="submit">Register</button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Q4: LOCAL STORAGE -->
+
+        <section class="card">
+
+            <h2>Q4. Local Storage</h2>
+
+            <form id="form4">
+
+                <label>Full Name:</label>
+                <input type="text" id="name4">
+                <span class="error" id="nameError4"></span>
+
+                <label>Email:</label>
+                <input type="text" id="email4">
+                <span class="error" id="emailError4"></span>
+
+                <label>Password:</label>
+                <input type="password" id="password4">
+                <span class="error" id="passwordError4"></span>
+
+                <label>Confirm Password:</label>
+                <input type="password" id="confirm4">
+                <span class="error" id="confirmError4"></span>
+
+                <label>Age:</label>
+                <input type="number" id="age4">
+                <span class="error" id="ageError4"></span>
+
+                <div class="terms">
+                    <input type="checkbox" id="terms4">
+                    <label for="terms4">
+                        I agree to terms & conditions
+                    </label>
+                </div>
+
+                <span class="error" id="termsError4"></span>
+
+                <button type="submit">Register User</button>
+
+            </form>
+
+            <p id="duplicateError" class="error"></p>
+
+            <button id="clearBtn" class="clear-btn"
+                    onclick="clearUsers()" hidden>
+                Clear All Users
+            </button>
+
+            <h3>Registered Users</h3>
+
+            <div id="userTable" class="table-container"></div>
+
+        </section>
+
+    </div>
+
+
+    <script>
+
+        // ==================================
+        // Q1: SIMPLE CALCULATOR
+        // ==================================
+
+        function calculate(operator) {
+
+            let n1 = document.getElementById("num1").value;
+            let n2 = document.getElementById("num2").value;
+
+            let result = document.getElementById("calcResult");
+
+            if (n1 === "" || n2 === "") {
+                result.innerText = "Please enter both numbers.";
+                return;
+            }
+
+            let a = Number(n1);
+            let b = Number(n2);
+            let answer;
+
+            switch (operator) {
+
+                case "+":
+                    answer = a + b;
+                    break;
+
+                case "-":
+                    answer = a - b;
+                    break;
+
+                case "*":
+                    answer = a * b;
+                    break;
+
+                case "/":
+
+                    if (b === 0) {
+                        result.innerText = "Cannot divide by zero.";
+                        return;
+                    }
+
+                    answer = a / b;
+                    break;
+
+            }
+
+            result.innerText = "Result: " + answer;
+
+        }
+
+
+        // ==================================
+        // Q2: DOM MANIPULATION
+        // ==================================
+
+        function changeText() {
+
+            let text = document.getElementById("newText").value;
+
+            document.getElementById("myText").innerText = text;
+
+        }
+
+
+        function changeColor() {
+
+            let paragraph = document.getElementById("myText");
+
+            if (paragraph.style.color === "red") {
+
+                paragraph.style.color = "black";
+
+            }
+            else {
+
+                paragraph.style.color = "red";
+
+            }
+
+        }
+
+
+        // ==================================
+        // COMMON VALIDATION FUNCTION
+        // ==================================
+
+        function validateForm(suffix) {
+
+            let isValid = true;
+
+            let name = document.getElementById("name" + suffix).value.trim();
+            let email = document.getElementById("email" + suffix).value.trim();
+            let password = document.getElementById("password" + suffix).value;
+            let confirm = document.getElementById("confirm" + suffix).value;
+            let age = document.getElementById("age" + suffix).value;
+            let terms = document.getElementById("terms" + suffix).checked;
+
+            // Clear previous errors
+
+            let errorIds = [
+                "nameError", "emailError", "passwordError",
+                "confirmError", "ageError", "termsError"
+            ];
+
+            errorIds.forEach(function(id) {
+                document.getElementById(id + suffix).innerText = "";
+            });
+
+
+            // Name validation
+
+            if (name === "") {
+                document.getElementById("nameError" + suffix).innerText =
+                    "Name is required";
+                isValid = false;
+            }
+            else if (name.length < 3) {
+                document.getElementById("nameError" + suffix).innerText =
+                    "Name must be at least 3 characters";
+                isValid = false;
+            }
+
+
+            // Email validation
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (email === "") {
+                document.getElementById("emailError" + suffix).innerText =
+                    "Email is required";
+                isValid = false;
+            }
+            else if (!emailPattern.test(email)) {
+                document.getElementById("emailError" + suffix).innerText =
+                    "Enter a valid email";
+                isValid = false;
+            }
+
+
+            // Password validation
+
+            if (password === "") {
+                document.getElementById("passwordError" + suffix).innerText =
+                    "Password is required";
+                isValid = false;
+            }
+            else if (password.length < 6) {
+                document.getElementById("passwordError" + suffix).innerText =
+                    "Password must be at least 6 characters";
+                isValid = false;
+            }
+
+
+            // Confirm password
+
+            if (confirm === "") {
+                document.getElementById("confirmError" + suffix).innerText =
+                    "Confirm password is required";
+                isValid = false;
+            }
+            else if (password !== confirm) {
+                document.getElementById("confirmError" + suffix).innerText =
+                    "Passwords do not match";
+                isValid = false;
+            }
+
+
+            // Age validation
+
+            if (age === "") {
+                document.getElementById("ageError" + suffix).innerText =
+                    "Age is required";
+                isValid = false;
+            }
+            else if (Number(age) < 18) {
+                document.getElementById("ageError" + suffix).innerText =
+                    "Age must be 18 or above";
+                isValid = false;
+            }
+
+
+            // Terms validation
+
+            if (!terms) {
+                document.getElementById("termsError" + suffix).innerText =
+                    "Please accept terms and conditions";
+                isValid = false;
+            }
+
+            return isValid;
+
+        }
+
+
+        // ==================================
+        // Q3: REGISTRATION FORM
+        // ==================================
+
+        document.getElementById("form3")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            if (validateForm("3")) {
+
+                alert("Registration successful!");
+
+                document.getElementById("form3").reset();
+
+            }
+
+        });
+
+
+        // ==================================
+        // Q4: LOCAL STORAGE
+        // ==================================
+
+
+        // Display registered users
+
+        function displayUsers() {
+
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+
+            let table = document.getElementById("userTable");
+
+            table.innerHTML = "";
+
+            if (users.length === 0) {
+
+                table.innerText = "No registered users.";
+
+                return;
+
+            }
+
+            let tbl = document.createElement("table");
+
+            let header = tbl.insertRow();
+
+            ["S.N.", "Name", "Email", "Age"].forEach(function(title) {
+
+                let th = document.createElement("th");
+                th.innerText = title;
+                header.appendChild(th);
+
+            });
+
+
+            users.forEach(function(user, index) {
+
+                let row = tbl.insertRow();
+
+                [index + 1, user.name, user.email, user.age]
+                .forEach(function(value) {
+
+                    let cell = row.insertCell();
+                    cell.textContent = value;
+
+                });
+
+            });
+
+            table.appendChild(tbl);
+
+        }
+
+
+        // Q4 Registration
+
+        document.getElementById("form4")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            document.getElementById("duplicateError").innerText = "";
+
+            document.getElementById("clearBtn").hidden = true;
+
+            if (!validateForm("4")) {
+                return;
+            }
+
+            let name = document.getElementById("name4").value.trim();
+            let email = document.getElementById("email4").value.trim();
+            let age = Number(document.getElementById("age4").value);
+
+            // Get existing users
+
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+
+
+            // Check duplicate email
+
+            let exists = users.some(function(user) {
+
+                return user.email.toLowerCase() === email.toLowerCase();
+
+            });
+
+
+            if (exists) {
+
+                document.getElementById("duplicateError").innerText =
+                    "Error: User already registered!";
+
+                document.getElementById("clearBtn").hidden = false;
+
+                return;
+
+            }
+
+
+            // Create user object
+
+            let newUser = {
+
+                name: name,
+                email: email,
+                age: age
+
+            };
+
+
+            // Save user in localStorage
+
+            users.push(newUser);
+
+            localStorage.setItem("users", JSON.stringify(users));
+
+
+            alert("Registration successful!");
+
+            document.getElementById("form4").reset();
+
+            displayUsers();
+
+        });
+
+
+        // Clear all registered users
+
+        function clearUsers() {
+
+            localStorage.removeItem("users");
+
+            document.getElementById("duplicateError").innerText = "";
+
+            document.getElementById("clearBtn").hidden = true;
+
+            displayUsers();
+
+            alert("All users cleared!");
+
+        }
+
+
+        // Load users when page opens
+
+        displayUsers();
+
+    </script>
+
+</body>
+</html>
