@@ -30,6 +30,8 @@ jobs:
           node-version: 22
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Build wad_lab_4a
         working-directory: SEM5/WAD_LABS/wad_lab_4a
         run: npm ci && npm run build -- --base=/COLLEGE_SEM_WORKS/SEM5/WAD_LABS/wad_lab_4a/
