@@ -10,7 +10,3 @@ A collection of coursework projects organized by semester. Open each folder READ
 - [SEM5](SEM5/) — Web Application Development labs:
   - [WAD_LAB_1](SEM5/WAD_LABS/WAD_LAB_1/README.md) — personal portfolio and CV website.
   - [WAD_LAB_3](SEM5/WAD_LABS/WAD_LAB_3/README.md) — HTML coursework exercises.
-
-## Data notice
-
-This is a public repository. `SEM2/bank.db` contains account records. Do not share real personal or financial data publicly; remove the database from the repository and replace it with an empty or sanitized sample before distributing the project.
